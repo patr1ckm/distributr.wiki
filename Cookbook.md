@@ -1,4 +1,4 @@
-### Example with chunking, caching, and random number control of each replication.
+### Example 1: Chunking, caching, and random number control of each replication.
 
 ```library(distributr)
 library(parallel)
