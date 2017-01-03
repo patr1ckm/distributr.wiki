@@ -7,7 +7,19 @@ gapply(f, a=1:3)
 
 ```
 
-### Example 2: Using `SGE_TASK_ID` for random number control and caching
+### Example 2: Simple Chunking
+
+This runs `f` 6 times (2 chunks of 3 replications) for each value of `a`.
+ 
+```
+f <- function(a, chunk){rnorm(a)}
+gapply(f, a=1:2, chunk=1:2, .reps=3)
+gapply(f, a=1:2, chunk=1:2, .reps=3, .mc.cores=3)  # runs replications in parallel, requesting 3 cores
+
+```
+
+
+### Example 3: Using `SGE_TASK_ID` for random number control and caching
 
 Since each `SGE_TASK_ID` is a unique identifier for each job, it can be used to set seeds for jobs.
 
@@ -20,6 +32,7 @@ f <- function(a){
 }
 plan <- gapply(f, a=1:3, .eval=F)
 setup(plan, .reps=5)
+collect(plan) %>% tidy
 ```
 
 `SGE_TASK_ID` can also be used to save intermediate results (or caching). Simply build directories using `paste`.
@@ -34,15 +47,16 @@ f <- function(a, rep){
 }
 plan <- gapply(f, a=1:3, rep=1:5, .eval=F)
 setup(plan)
+collect(plan) %>% tidy
 ```
 
-To see if `SGE_TASK_ID` is set you can:
+When testing locally, it's helpful to test if `SGE_TASK_ID` is set. For this, one option is:
 
 `is.na(as.numeric(Sys.getenv("SGE_TASK_ID")))`
 
-### Example 3: Chunking, caching, and random number control of each replication.
+### Example 4: Chunking, caching, and random number control of each replication.
 
-The goal is to run multiple replications within each job, cache the intermediate results of each replication, and control random numbers for each replication. I do this as follows.
+The goal is to run multiple replications within each job, cache the intermediate results of each replication, and control random numbers for each replication. One option for this is as follows.
 
 To tidy results, simply stack the results with `stack_list` and merge with the arguments in `do_one`.
 
