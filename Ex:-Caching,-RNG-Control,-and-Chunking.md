@@ -42,7 +42,7 @@ collect(plan) %>% tidy
 f <- function(a, rep){
   id <- as.numeric(Sys.getenv("SGE_TASK_ID"))
   res <- rnorm(a)
-  fn <- paste0("dir/", rep, ".Rdata')
+  fn <- paste0("dir/", id, ".Rdata')
   save(res, file=fn) 
   return(res)
 }
