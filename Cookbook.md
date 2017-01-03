@@ -1,3 +1,12 @@
+### Example 1: Random number control of each chunk
+f <- function(a){
+  id <- as.numeric(Sys.getenv("SGE_TASK_ID"))
+  set.seed(id)
+  rnorm(a)
+}
+plan <- gapply(f, a=1:3, .eval=F)
+setup(plan)
+
 ### Example 1: Chunking, caching, and random number control of each replication.
 
 ```library(distributr)
@@ -24,4 +33,6 @@ do_one <- function(a, chunk, reps=3){
 grid_apply(do_one, a=1:2, chunk=1:2, .verbose=0) %>% bind_rows
 grid_apply(do_one, a=1:2, chunk=1:2, .verbose=0) %>% bind_rows
 
-# or collect(plan, ...) %>% bind_rows
+plan <- grid_apply(do_one, a=1:2, chunk=1:2, .verbose=0, .eval=F)
+setup(plan)
+collect(plan, ...) %>% bind_rows
