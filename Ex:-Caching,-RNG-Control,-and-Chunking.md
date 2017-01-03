@@ -14,7 +14,8 @@ This runs `f` 6 times (2 chunks of 3 replications) for each value of `a`.
 ```
 f <- function(a, chunk){rnorm(a)}
 gapply(f, a=1:2, chunk=1:2, .reps=3)
-gapply(f, a=1:2, chunk=1:2, .reps=3, .mc.cores=3)  # runs replications in parallel, requesting 3 cores
+# runs replications in parallel, requesting 3 cores
+gapply(f, a=1:2, chunk=1:2, .reps=3, .mc.cores=3)  
 
 ```
 
