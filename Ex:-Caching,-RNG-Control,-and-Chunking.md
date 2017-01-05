@@ -33,6 +33,7 @@ f <- function(a){
 }
 plan <- gapply(f, a=1:3, .eval=F)
 setup(plan, .reps=5)
+submit()
 collect(plan) %>% tidy
 ```
 
