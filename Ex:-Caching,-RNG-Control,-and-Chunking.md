@@ -43,12 +43,14 @@ collect(plan) %>% tidy
 f <- function(a, rep){
   id <- as.numeric(Sys.getenv("SGE_TASK_ID"))
   res <- rnorm(a)
-  fn <- paste0("dir/", id, ".Rdata')
+  system("mkdir -p dir")
+  fn <- paste0("dir/", id, ".Rdata")
   save(res, file=fn) 
   return(res)
 }
 plan <- gapply(f, a=1:3, rep=1:5, .eval=F)
-setup(plan)
+plan <- setup(plan)
+submit()
 collect(plan) %>% tidy
 ```
 
