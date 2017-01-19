@@ -1,27 +1,41 @@
-### Example 1: Simple Random number control
+## Example 1: Simple Random number control
 
 ```
 f <- function(a){rnorm(a)}
 set.seed(104)
-gapply(f, a=1:3)
+o1 <- gapply(f, a=1:3)
 
+set.seed(104)
+o2 <- gapply(f, a=1:3)
+
+all.equal(o1, o2)
+```
+```
+[1] TRUE
 ```
 
-### Example 2: Running Chunks of Replications
+## Example 2: Running Chunks of Replications
 
-This runs `f` 6 times (2 chunks of 3 replications) for each value of `a`.
+Running chunks of replications (rather than all) in one parallel or SGE job can help with efficiency or memory use. Doing this is straightforward. The following example runs `f` 6 times (2 chunks of 3 replications) for each value of `a`.
  
 ```
-f <- function(a, chunk){rnorm(a)}
-gapply(f, a=1:2, chunk=1:2, .reps=3)
-
-# runs replications in parallel, requesting 3 cores
-gapply(f, a=1:2, chunk=1:2, .reps=3, .mc.cores=3)  
-
+f <- function(a, chunk){rnorm(1, a)}
+gapply(f, a=1:2, chunk=1:2, .reps=2) %>% head
 ```
 
+```
+....# A tibble: 6 × 5
+      a chunk  .rep   key      value
+  <int> <int> <int> <chr>      <dbl>
+1     1     1     1    V1  2.2694706
+2     1     1     2    V1 -0.5362543
+3     2     1     1    V1  1.3827863
+4     2     1     2    V1  1.7818914
+5     1     2     1    V1  1.2527536
+6     1     2     2    V1  1.0179351
+```
 
-### Example 3: Using `SGE_TASK_ID` for random number control and caching
+## Example 3: Using `SGE_TASK_ID` for random number control and caching
 
 Since each `SGE_TASK_ID` is a unique identifier for each job, it can be used to set seeds for jobs.
 
@@ -59,37 +73,20 @@ When testing locally, it's helpful to test if `SGE_TASK_ID` is set. For this, on
 
 `is.na(as.numeric(Sys.getenv("SGE_TASK_ID")))`
 
-### Example 4: Replication chunking, caching, and random number control of each replication.
+## Example 4: Replications, Caching, Chunking, and RNC
 
-The goal is to run multiple replications within each job, cache the intermediate results of each replication, and control random numbers for each replication. One option for this is as follows.
-
-To tidy results, simply stack the results with `stack_list` and merge with the arguments in `do_one`.
-
-```
-library(parallel)
 
 do_one <- function(a, chunk, reps=3){
   f <- function(rep, a, chunk){
     set.seed(rep + chunk)
     res <- rnorm(1)
     fn <- paste0("fldr/", chunk, "/", rep, ".Rdata")
-    system(paste0("mkdir -p ", fn))
-    save(res, fn=fn) # caches the results of each replication and chunk
+    save(res, file=fn) # caches the results of each replication and chunk
     return(res)
   }
-
-  res <- mclapply(1:reps, f, chunk=chunk, a=a, mc.cores=reps)
-  args <- data.frame(a=a, chunk=chunk)
-  data.frame(args[rep(1, reps), ], stack_list(res)) # used to tidy results
+  fldr <- paste0("fldr/", chunk, "/")
+  system(paste0("mkdir -p ", fldr))
+  gapply(f, a=a, chunk=chunk, rep=1:2, .mc.cores=2)
 }
 
-# Instead of 'tidy', now just bind_rows directly
-
-grid_apply(do_one, a=1:2, chunk=1:2, .verbose=0) %>% bind_rows
-grid_apply(do_one, a=1:2, chunk=1:2, .verbose=0) %>% bind_rows
-
-# SGE:
-
-plan <- grid_apply(do_one, a=1:2, chunk=1:2, .verbose=0, .eval=F)
-setup(plan)
-collect(plan, ...) %>% bind_rows
+grid_apply(do_one, a=1:2, chunk=1:2, .verbose=0) %>% tidy(., stack=FALSE)
