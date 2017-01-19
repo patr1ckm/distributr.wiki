@@ -73,20 +73,3 @@ When testing locally, it's helpful to test if `SGE_TASK_ID` is set. For this, on
 
 `is.na(as.numeric(Sys.getenv("SGE_TASK_ID")))`
 
-## Example 4: Replications, Caching, Chunking, and RNC
-
-
-do_one <- function(a, chunk, reps=3){
-  f <- function(rep, a, chunk){
-    set.seed(rep + chunk)
-    res <- rnorm(1)
-    fn <- paste0("fldr/", chunk, "/", rep, ".Rdata")
-    save(res, file=fn) # caches the results of each replication and chunk
-    return(res)
-  }
-  fldr <- paste0("fldr/", chunk, "/")
-  system(paste0("mkdir -p ", fldr))
-  gapply(f, a=a, chunk=chunk, rep=1:2, .mc.cores=2)
-}
-
-grid_apply(do_one, a=1:2, chunk=1:2, .verbose=0) %>% tidy(., stack=FALSE)
