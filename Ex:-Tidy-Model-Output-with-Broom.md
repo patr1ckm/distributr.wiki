@@ -28,4 +28,4 @@ Produces
 # ... with 1 more variables: p.value <dbl>
 ```
 
-Currently you need to use `broom::tidy` in inner loop. 
+Currently you need to use `broom::tidy` in the inner loop. 
