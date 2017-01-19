@@ -7,7 +7,7 @@ gapply(f, a=1:3)
 
 ```
 
-### Example 2: Simple Chunking
+### Example 2: Running Chunks of Replications
 
 This runs `f` 6 times (2 chunks of 3 replications) for each value of `a`.
  
@@ -59,7 +59,7 @@ When testing locally, it's helpful to test if `SGE_TASK_ID` is set. For this, on
 
 `is.na(as.numeric(Sys.getenv("SGE_TASK_ID")))`
 
-### Example 4: Chunking, caching, and random number control of each replication.
+### Example 4: Replication chunking, caching, and random number control of each replication.
 
 The goal is to run multiple replications within each job, cache the intermediate results of each replication, and control random numbers for each replication. One option for this is as follows.
 
