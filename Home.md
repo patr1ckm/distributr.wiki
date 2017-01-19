@@ -18,3 +18,16 @@ install.packages("distributr")
 ## Configuration
 
 None.
+
+## Getting Started with SGE
+
+```
+do.one <- function(n, mu, sd){ mean(rnorm(n, mu, sd)) }
+sim <- gapply(do.one, n = c(50, 100, 500), mu = c(1,5), sd = c(1, 5, 10), .eval=F)
+sim <- setup(sim, .reps=500, .mc.cores = 5)
+submit(sim)   
+```
+
+```
+res <- collect(sim) %>% tidy
+```
