@@ -28,4 +28,4 @@ Produces
 # ... with 1 more variables: p.value <dbl>
 ```
 
-Currently you need to use `broom::tidy` in the inner loop. 
+Currently you need to use `broom::tidy` within `do.one` so that R knows what `tidy` method is being referred to.
