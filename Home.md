@@ -23,7 +23,7 @@ None.
 
 The simplest way is to run `distributr::sge_test()` when in an R session on a SGE head node.
 
-To get started with custom `do.one` functions, consider the following example:
+To get started with a typical workflow, consider the following example:
 
 ```
 do.one <- function(n, mu, sd){ mean(rnorm(n, mu, sd)) }
