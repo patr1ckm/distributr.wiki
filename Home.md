@@ -21,6 +21,10 @@ None.
 
 ## Getting Started with SGE
 
+The simplest way is to run `sge_test()`.
+
+To get started with custom `do.one` functions, consider the following example:
+
 ```
 do.one <- function(n, mu, sd){ mean(rnorm(n, mu, sd)) }
 sim <- gapply(do.one, n = c(50, 100, 500), mu = c(1,5), sd = c(1, 5, 10), .eval=F)
