@@ -21,7 +21,7 @@ None.
 
 ## Getting Started with SGE
 
-The simplest way is to run `sge_test()`.
+The simplest way is to run `distributr::sge_test()` when in an R session on a SGE head node.
 
 To get started with custom `do.one` functions, consider the following example:
 
