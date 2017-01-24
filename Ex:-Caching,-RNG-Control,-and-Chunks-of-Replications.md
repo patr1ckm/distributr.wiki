@@ -38,7 +38,7 @@ gapply(f, a=1:2, chunk=1:2, .reps=2) %>% head
 
 ## Example 3: Using `SGE_TASK_ID` for random number control and caching
 
-Since each `SGE_TASK_ID` is a unique identifier for each job, it can be used to set seeds for jobs.
+When submitting task arrays on sun grid engine, the environment variable `SGE_TASK_ID` is a unique identifier that is set for each job. It can be used to set seeds or cache results.
 
 ```
 f <- function(a){
