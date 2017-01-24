@@ -17,7 +17,7 @@ all.equal(o1, o2)
 
 ## Example 2: Running Chunks of Replications
 
-Running chunks of replications (rather than all) in one parallel or SGE job can help with efficiency or memory use. Doing this is straightforward. The following example runs `f` 6 times (2 chunks of 3 replications) for each value of `a`.
+Rather than running all replications at once, running chunks of replications in an SGE job can help with efficiency or memory use. The following example runs `f` 6 times (2 chunks of 3 replications) for each value of `a`.
  
 ```
 f <- function(a, chunk){rnorm(1, a)}
