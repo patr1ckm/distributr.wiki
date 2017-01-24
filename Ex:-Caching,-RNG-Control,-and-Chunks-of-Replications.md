@@ -1,4 +1,5 @@
 ## Example 1: Simple Random number control
+Simply setting the seed before a call to `gapply` makes results reproducible, as expected.
 
 ```
 f <- function(a){rnorm(a)}
