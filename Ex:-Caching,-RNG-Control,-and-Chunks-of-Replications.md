@@ -23,9 +23,6 @@ A unique seed is generated for each independent job in the argument grid. Subseq
 ```
 f <- function(a, rep){
   res <- rnorm(a)
-  system("mkdir -p dir")
-  fn <- paste0("dir/", id, ".Rdata")
-  save(res, file=fn) 
   return(res)
 }
 plan <- gapply(f, a=1:3, rep=1:5, .eval=F)
