@@ -8,7 +8,7 @@ When the `do.one` doesn't take very much time, it can be helpful to submit more 
     do.inner <- function(x, y){x+y}
     gapply(do.inner, x=c(a, a+b), y=c(b, b+a), .reps=2)
   }
-  res <- grid_apply(do.one, a=1:2, b=1:2, .reps=1) %>% tidy()
+  res <- grid_apply(do.one, a=1:2, b=1:2, .reps=1) %>% tidy
 
 ```
 
@@ -17,7 +17,7 @@ When the `do.one` doesn't take very much time, it can be helpful to submit more 
 ```
 res <- grid_apply(do.one, a=1:2, b=1:2, .reps=1, .eval=FALSE)
 setup(res, .mc.cores=2)
-collect(res) %>% tidy(., stack=FALSE)
+collect(res) %>% tidy
 
 ```
 
