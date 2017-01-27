@@ -12,7 +12,7 @@ do.one <- function(n, sig){
   return(o)
 }
 
-grid_apply(do.one, n=500, sig=10, .reps=5) %>% tidy(., stack=F)
+grid_apply(do.one, n=500, sig=10, .reps=5) %>% tidy
 ```
 
 Produces
