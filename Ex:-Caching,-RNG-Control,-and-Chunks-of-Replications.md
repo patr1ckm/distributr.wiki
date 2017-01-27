@@ -41,14 +41,13 @@ gapply(f, a=1:2, chunk=1:2, .reps=2) %>% head
 
 ```
 ....# A tibble: 6 × 5
-      a chunk  .rep   key      value
-  <int> <int> <int> <chr>      <dbl>
-1     1     1     1    V1  2.2694706
-2     1     1     2    V1 -0.5362543
-3     2     1     1    V1  1.3827863
-4     2     1     2    V1  1.7818914
-5     1     2     1    V1  1.2527536
-6     1     2     2    V1  1.0179351
+  a chunk .rep     value
+1 1     1    1 0.8123378
+2 1     1    2 1.5249328
+3 2     1    1 0.8540056
+4 2     1    2 1.5088507
+5 1     2    1 0.6316989
+6 1     2    2 0.9915852
 ```
 
 ## Example 3: Using `SGE_TASK_ID` for caching intermediate results
