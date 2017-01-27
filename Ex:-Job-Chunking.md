@@ -25,17 +25,17 @@ Produces
 
 ```
 # A tibble: 32 × 8
-       a     b  .rep     x     y  .rep   key value
-*  <int> <int> <int> <int> <int> <int> <chr> <int>
-1      1     1     1     1     1     1    V1     2
-2      1     1     1     1     1     2    V1     2
-3      1     1     1     2     1     1    V1     3
-4      1     1     1     2     1     2    V1     3
-5      1     1     1     1     2     1    V1     3
-6      1     1     1     1     2     2    V1     3
-7      1     1     1     2     2     1    V1     4
-8      1     1     1     2     2     2    V1     4
-9      2     1     1     2     1     1    V1     3
-10     2     1     1     2     1     2    V1     3
+       a     b  .rep     x     y  .rep  value
+*  <int> <int> <int> <int> <int> <int>  <int>
+1      1     1     1     1     1     1      2
+2      1     1     1     1     1     2      2
+3      1     1     1     2     1     1      3
+4      1     1     1     2     1     2      3
+5      1     1     1     1     2     1      3
+6      1     1     1     1     2     2      3
+7      1     1     1     2     2     1      4
+8      1     1     1     2     2     2      4
+9      2     1     1     2     1     1      3
+10     2     1     1     2     1     2      3
 # ... with 22 more rows
 ```
