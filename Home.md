@@ -33,5 +33,5 @@ submit(sim)
 ```
 
 ```
-res <- collect(sim) %>% tidy
+res <- tidy(collect(sim))
 ```
