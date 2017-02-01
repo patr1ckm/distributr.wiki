@@ -36,7 +36,7 @@ Rather than running all replications at once, running chunks of replications in 
  
 ```
 f <- function(a, chunk){rnorm(1, a)}
-gapply(f, a=1:2, chunk=1:2, .reps=2) %>% head
+head(gapply(f, a=1:2, chunk=1:2, .reps=2))
 ```
 
 ```
@@ -67,7 +67,7 @@ f <- function(a, rep){
 plan <- gapply(f, a=1:3, rep=1:5, .eval=F)
 plan <- setup(plan)
 submit()
-collect(plan) %>% tidy
+tidy(collect(plan))
 ```
 
 When testing locally, it's helpful to test if `SGE_TASK_ID` is set. For this, one option is:
