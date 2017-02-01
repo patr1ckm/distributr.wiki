@@ -12,7 +12,7 @@ do.one <- function(n, sig){
   return(o)
 }
 
-tidy(grid_apply(do.one, n=500, sig=10, .reps=5))
+gapply(do.one, n=500, sig=10, .reps=5))
 ```
 
 Produces
