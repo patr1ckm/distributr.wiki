@@ -8,7 +8,7 @@ When `do.one` is short, it can be helpful to submit more than one set of argumen
     do.inner <- function(x, y){x+y}
     gapply(do.inner, x=c(a, a+b), y=c(b, b+a), .reps=2)
   }
-  res <- tidy(grid_apply(do.one, a=1:2, b=1:2, .reps=1))
+  res <- gapply(do.one, a=1:2, b=1:2, .reps=1)
 
 ```
 
