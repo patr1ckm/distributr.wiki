@@ -1,4 +1,4 @@
-When the `do.one` doesn't take very much time, it can be helpful to submit more than one set of arguments to SGE in each job, or to parallelize locally over a larger number of conditions. The easiest way to do that is to nest `gapply` within `do.one`. `do.one` will contain the parameters to run in parallel by separate jobs or cores, while the inner `gapply` contains the arguments to run within each job.
+When `do.one` doesn't take very much time, it can be helpful to submit more than one set of arguments to SGE in each job, or to parallelize locally over a larger number of conditions. The easiest way to do that is to nest `gapply` within `do.one`. `do.one` will contain the parameters to run in parallel by separate jobs or cores, while the inner `gapply` contains the arguments to run within each job.
 
 ## Local execution
 
