@@ -17,7 +17,7 @@ When `do.one` is short, it can be helpful to submit more than one set of argumen
 ```
 res <- grid_apply(do.one, a=1:2, b=1:2, .reps=1, .eval=FALSE)
 setup(res, .mc.cores=2)
-tidy(collect(res))
+tidy(collect())
 
 ```
 
