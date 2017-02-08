@@ -57,7 +57,7 @@ The environmental variable `SGE_TASK_ID` can be used to save intermediate result
 
 ```
 f <- function(a, rep){
-  id <- as.numeric(Sys.getenv("SGE_TASK_ID"))
+  id <- sge_task_id()
   res <- rnorm(a)
   system("mkdir -p dir")
   fn <- paste0("dir/", id, ".Rdata")
@@ -70,7 +70,5 @@ submit()
 tidy(collect(plan))
 ```
 
-When testing locally, it's helpful to test if `SGE_TASK_ID` is set. For this, one option is:
-
-`is.na(as.numeric(Sys.getenv("SGE_TASK_ID")))`
+When testing locally, it's helpful to test if `SGE_TASK_ID` is set using `on_sge()`. See `?sge_env` for other environmental variables set by SGE.
 
