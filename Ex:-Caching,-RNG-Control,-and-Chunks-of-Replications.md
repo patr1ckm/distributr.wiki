@@ -53,7 +53,7 @@ head(gapply(f, a=1:2, chunk=1:2, .reps=2))
 ## Example 3: Using `SGE_TASK_ID` for caching intermediate results
 
 
-The environmental variable `SGE_TASK_ID` can be used to save intermediate results (or caching). Directories and filenames can be constructed using `paste`.
+The environmental variable `SGE_TASK_ID` can be used to save intermediate results (or caching). It can be accessed easily using the function `sge_task_id()`. Directories and filenames can be constructed using `paste`.
 
 ```
 f <- function(a, rep){
