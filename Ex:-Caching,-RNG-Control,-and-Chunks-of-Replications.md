@@ -67,7 +67,7 @@ f <- function(a, rep){
 plan <- gapply(f, a=1:3, rep=1:5, .eval=F)
 plan <- setup(plan)
 submit()
-tidy(collect(plan))
+tidy(collect())
 ```
 
 When testing locally, it's helpful to test if `SGE_TASK_ID` is set using `on_sge()`. See `?sge_env` for other environmental variables set by SGE.
