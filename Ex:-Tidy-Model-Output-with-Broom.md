@@ -1,4 +1,4 @@
-If you are fitting many models within `do.one` it can be helpful to produce tidy model output using packages like `broom`. Since the result is already tidy, use `distributr::tidy(., stack=FALSE)` to merge the results. Here's an example:
+If you are fitting many models within `do.one` it can be helpful to produce tidy model output using packages like `broom`.  Here's an example:
 
 ```
 library(broom)
